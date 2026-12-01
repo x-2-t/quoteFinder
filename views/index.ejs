@@ -1,0 +1,114 @@
+<%- include("partials/header") %>
+
+    <body class="p-5">
+        <h1 class="text-center bg-secondary text-white p-4">Quote Finder</h1>
+
+        <!-- Bootstrap container for search forms -->
+        <div class="container">
+            <div class="row g-4">
+
+
+
+                <!-- Search by keyword -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <form action="/searchByKeyword">
+                                <input type="text" name="keyword" class="form-control mb-3"
+                                    placeholder="Enter a keyword" aria-label="Keyword">
+                                <button class="btn btn-secondary">Search</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Search by author form -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <form action="/searchByAuthor">
+
+                                <select name="authorId" class="form-select mb-3" aria-label="Author">
+
+                                    <option value="">Select an author</option>
+
+                                    <% for (author of authors) { %>
+                                        <option value="<%=author.authorId%>">
+                                            <%=author.firstName%>
+                                                <%=author.lastName%>
+                                        </option>
+                                        <% } %>
+                                </select>
+
+                                <button class="btn btn-secondary">Search</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- Search by category  -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <form action="/searchByCategory">
+
+                                <select name="category" class="form-select mb-3" aria-label="Category">
+
+                                    <option value="">Select a category</option>
+
+                                    <% for (category of categories) { %>
+                                        <option value="<%=category.category%>">
+                                            <%=category.category%>
+                                        </option>
+                                        <% } %>
+                                </select>
+
+                                <button class="btn btn-secondary">Search</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Search by likes form -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <form action="/searchByLikes">
+
+                                <div class="d-flex gap-2 align-items-center mb-3">
+
+                                    <input type="number" name="minLikes" class="form-control"
+                                        placeholder="Minimum Likes" aria-label="Minimum Likes">
+
+                                    <input type="number" name="maxLikes" class="form-control " placeholder="Max Likes"
+                                        aria-label="Maximum Likes">
+                                </div>
+
+                                <button class="btn btn-secondary">Search</button>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <%- include("partials/footer") %>
+    </body>
+
+    </html>
